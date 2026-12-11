@@ -3,20 +3,86 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Christmas Tree Shop</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
     <link rel="stylesheet" href="./css/style.css">
 </head>
 <body>
-    
+    <header class="site-header">
+        <div class="announcement-bar">
+            <span>Free shipping on orders over $75</span>
+            <span class="announcement-divider" aria-hidden="true"></span>
+            <span>Holiday delivery until Dec 20</span>
+        </div>
 
+        <nav class="main-nav" aria-label="Main navigation">
+            <a class="brand" href="#" aria-label="Evergreen Christmas home">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 54 54" role="img">
+                        <circle cx="27" cy="27" r="25" fill="#f9f4e8"/>
+                        <path d="M27 8 16 22h7l-10 12h28L31 22h7L27 8Z" fill="#1d4e3b"/>
+                        <rect x="24.5" y="34" width="5" height="8" rx="1" fill="#a7653d"/>
+                        <circle cx="27" cy="18" r="1.8" fill="#dfb85d"/>
+                        <circle cx="22" cy="27" r="1.8" fill="#dfb85d"/>
+                        <circle cx="32" cy="27" r="1.8" fill="#dfb85d"/>
+                        <circle cx="27" cy="32" r="1.8" fill="#dfb85d"/>
+                    </svg>
+                </span>
+                <span class="brand-copy">
+                    <strong>EVERGREEN</strong>
+                    <small>CHRISTMAS SHOP</small>
+                </span>
+            </a>
 
+            <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
 
+            <div class="nav-links">
+                <a class="active" href="#">Shop</a>
+                <a href="#">Christmas Trees</a>
+                <a href="#">Decorations</a>
+                <a href="#">Gift Ideas</a>
+                <a href="#">About</a>
+            </div>
 
+            <div class="nav-actions">
+                <button type="button" aria-label="Search">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="11" cy="11" r="6.5"></circle>
+                        <path d="m16 16 4 4"></path>
+                    </svg>
+                </button>
+                <button type="button" aria-label="Account">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="8" r="3.5"></circle>
+                        <path d="M5.5 20c.5-4.2 2.7-6.3 6.5-6.3S18 15.8 18.5 20"></path>
+                    </svg>
+                </button>
+                <button class="cart-button" type="button" aria-label="Shopping cart">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M3 4h2l2.2 11.2h10.6L20 7H6"></path>
+                        <circle cx="9" cy="19" r="1.2"></circle>
+                        <circle cx="17" cy="19" r="1.2"></circle>
+                    </svg>
+                    <span class="cart-count">2</span>
+                </button>
+            </div>
+        </nav>
+    </header>
 
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+    <script>
+        const menuToggle = document.querySelector('.menu-toggle');
+        const navLinks = document.querySelector('.nav-links');
 
-
-
-     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+        menuToggle.addEventListener('click', () => {
+            const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+            menuToggle.setAttribute('aria-expanded', String(!isOpen));
+            navLinks.classList.toggle('open');
+        });
+    </script>
 </body>
 </html>
